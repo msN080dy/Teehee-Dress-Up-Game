@@ -1,4 +1,4 @@
-# TEEHEE (Its a dress ip game)
+# TEEHEE (Its a dress up game)
 A dress up game made using pygame and my own drawings!
   -Aanya
 
