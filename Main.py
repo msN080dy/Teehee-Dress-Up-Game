@@ -106,18 +106,15 @@ def draw_showcase(screen, girl, title_font, time):
         draw_heart(screen, x, y, 10 + i % 3 * 3)
 
     # twinkling sparkles
-    spots = [(80, 150), (620, 110), (180, 250), (720, 230), (110, 390),
-             (610, 330), (185, 80), (735, 430), (240, 45), (560, 45)]
+    spots = [(80, 150), (620, 110), (135, 250), (720, 230), (110, 390),
+             (665, 330), (185, 80), (735, 430), (240, 45), (560, 45)]
     for i, (x, y) in enumerate(spots):
         draw_sparkle(screen, x, y, 7 + 9 * abs(math.sin(time / 450 + i)))
 
-    # arched pink frame (just the outline)
-    pygame.draw.rect(screen, (190, 90, 130), (225, 88, 350, 492), 6,
-                     border_top_left_radius=175, border_top_right_radius=175)
-    pygame.draw.circle(screen, (255, 182, 205), (WIDTH // 2, 340), 135)
+    pygame.draw.circle(screen, (255, 182, 205), (WIDTH // 2, 340), 230)   # big pink circle
     screen.blit(girl, girl.get_rect(midtop=(WIDTH // 2, 112)))
 
-    title = title_font.render("SO CUTE!", True, (150, 60, 100))
+    title = title_font.render("YIPPEEE!", True, (150, 60, 100))
     screen.blit(title, title.get_rect(center=(WIDTH // 2, 48)))
     pygame.draw.rect(screen, (190, 90, 130), screen.get_rect(), 10)   # window border
 
