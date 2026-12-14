@@ -47,6 +47,7 @@ def build_buttons():
 
 def draw_game(screen, font, pictures, outfit, buttons):
     screen.fill((253, 236, 242))
+    pygame.draw.circle(screen, (255, 182, 205), (190, 300), 165)   # pink circle behind the girl
     screen.blit(pictures["base"], DOLL_POS)
     for category in WARDROBE:
         if outfit[category]:
@@ -61,6 +62,8 @@ def draw_game(screen, font, pictures, outfit, buttons):
         if area.x == 380:
             heading = font.render(category.upper(), True, (150, 60, 100))
             screen.blit(heading, (area.x, area.y - 28))
+
+    pygame.draw.rect(screen, (190, 90, 130), screen.get_rect(), 10)   # window border
 
 
 def draw_loading(screen, title_font, font, progress):
@@ -79,6 +82,8 @@ def draw_loading(screen, title_font, font, progress):
 
     label = font.render(f"Getting ready heeheh... {int(progress * 100)}%", True, (70, 30, 50))
     screen.blit(label, label.get_rect(center=(WIDTH // 2, 385)))
+
+    pygame.draw.rect(screen, (190, 90, 130), screen.get_rect(), 10)   # window border
 
 
 def loading_screen(screen, clock):
