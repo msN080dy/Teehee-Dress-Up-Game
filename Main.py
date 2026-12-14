@@ -7,13 +7,16 @@ DOLL_SIZE = (300, 500)
 DOLL_POS = (40, 50)
 ART_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "art")
 
-# Your picture names, without ".png". Later rows are drawn on top of earlier ones.
+# "picture file name": "button name"
+# Change the button names (on the right) to whatever you like.
+# The file names (on the left) must match your PNGs, without ".png".
+# Later rows are drawn on top of earlier ones.
 WARDROBE = {
-    "shoes": ["shoe1", "shoe2", "shoe3"],
-    "pants": ["pant1", "pant2", "pant3"],
-    "shirts": ["shirt1", "shirt2", "shirt3", "shirt4"],
-    "eyes": ["eye1", "eye2", "eye3"],
-    "hair": ["hair1", "hair2", "hair3"],
+    "shoes": {"shoe1": "sneakers", "shoe2": "slippers", "shoe3": "flats"},
+    "pants": {"pant1": "leggings", "pant2": "jeans", "pant3": "skirt"},
+    "shirts": {"shirt1": "red", "shirt2": "white", "shirt3": "black", "shirt4": "sweater"},
+    "eyes": {"eye1": "option 1", "eye2": "option 2", "eye3": "option 3"},
+    "hair": {"hair1": "curly", "hair2": "straight", "hair3": "short"},
 }
 
 
@@ -54,7 +57,7 @@ def draw_game(screen, font, pictures, outfit, buttons):
         selected = outfit[category] == name
         pygame.draw.rect(screen, (255, 170, 195) if selected else (255, 255, 255), area, border_radius=12)
         pygame.draw.rect(screen, (190, 90, 130), area, 2, border_radius=12)
-        label = font.render(name, True, (70, 30, 50))
+        label = font.render(WARDROBE[category][name], True, (70, 30, 50))
         screen.blit(label, label.get_rect(center=area.center))
         if area.x == 380:
             heading = font.render(category.upper(), True, (150, 60, 100))
@@ -103,13 +106,13 @@ def main():
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     pygame.display.set_caption("Dress Up")
     clock = pygame.time.Clock()
-    font = pygame.font.Font(None, 28)
+    font = pygame.font.Font(None, 26)
 
     names = ["base"] + [name for choices in WARDROBE.values() for name in choices]
     pictures = {name: load_picture(name) for name in names}
     buttons = build_buttons()
     outfit = {category: None for category in WARDROBE}
-    outfit["eyes"] = "eye1"   # start with eyes on
+    outfit["eyes"] = "eye2"   # start with eyes on (use the file name here)
 
     if not loading_screen(screen, clock):
         pygame.quit()
