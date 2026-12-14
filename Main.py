@@ -92,12 +92,6 @@ def draw_heart(screen, x, y, size):
     pygame.draw.polygon(screen, color, [(x - size, y + size // 4), (x + size, y + size // 4), (x, y + size * 5 // 4)])
 
 
-def draw_arch(screen, color, left, top, width, bottom):
-    radius = width // 2
-    pygame.draw.circle(screen, color, (left + radius, top + radius), radius)
-    pygame.draw.rect(screen, color, (left, top + radius, width, bottom - top - radius))
-
-
 def draw_showcase(screen, girl, title_font, time):
     """The pretty screen. time (in milliseconds) makes things move."""
     # background that fades from pink to lavender
@@ -117,10 +111,9 @@ def draw_showcase(screen, girl, title_font, time):
     for i, (x, y) in enumerate(spots):
         draw_sparkle(screen, x, y, 7 + 9 * abs(math.sin(time / 450 + i)))
 
-    # arched frame: pink edge, gold trim, white inside
-    draw_arch(screen, (190, 90, 130), 225, 88, 350, 580)
-    draw_arch(screen, (255, 210, 120), 231, 94, 338, 574)
-    draw_arch(screen, (255, 250, 252), 239, 102, 322, 566)
+    # arched pink frame (just the outline)
+    pygame.draw.rect(screen, (190, 90, 130), (225, 88, 350, 492), 6,
+                     border_top_left_radius=175, border_top_right_radius=175)
     pygame.draw.circle(screen, (255, 182, 205), (WIDTH // 2, 340), 135)
     screen.blit(girl, girl.get_rect(midtop=(WIDTH // 2, 112)))
 
