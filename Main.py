@@ -8,7 +8,6 @@ DOLL_POS = (40, 50)
 ART_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "art")
 
 # "picture file name": "button name"
-# Change the button names (on the right) to whatever you like.
 # The file names (on the left) must match your PNGs, without ".png".
 # Later rows are drawn on top of earlier ones.
 WARDROBE = {
@@ -68,7 +67,7 @@ def draw_loading(screen, title_font, font, progress):
     """progress goes from 0 (empty bar) to 1 (full bar)."""
     screen.fill((253, 236, 242))
 
-    title = title_font.render("Dress Up", True, (150, 60, 100))
+    title = title_font.render("TEEHEE", True, (150, 60, 100))
     screen.blit(title, title.get_rect(center=(WIDTH // 2, 220)))
 
     bar = pygame.Rect(200, 320, 400, 30)
@@ -78,13 +77,13 @@ def draw_loading(screen, title_font, font, progress):
         pygame.draw.rect(screen, (255, 140, 175), (bar.x, bar.y, filled, bar.height), border_radius=15)
     pygame.draw.rect(screen, (190, 90, 130), bar, 3, border_radius=15)
 
-    label = font.render(f"Loading... {int(progress * 100)}%", True, (70, 30, 50))
+    label = font.render(f"Getting ready heeheh... {int(progress * 100)}%", True, (70, 30, 50))
     screen.blit(label, label.get_rect(center=(WIDTH // 2, 385)))
 
 
 def loading_screen(screen, clock):
     """Show the loading screen. Returns False if the window was closed."""
-    title_font = pygame.font.Font(None, 96)
+    title_font = pygame.font.SysFont("georgia", 96)
     font = pygame.font.Font(None, 32)
     start = pygame.time.get_ticks()
     progress = 0
@@ -104,7 +103,7 @@ def loading_screen(screen, clock):
 def main():
     pygame.init()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
-    pygame.display.set_caption("Dress Up")
+    pygame.display.set_caption("Teehee")
     clock = pygame.time.Clock()
     font = pygame.font.Font(None, 26)
 
